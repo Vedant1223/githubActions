@@ -1,0 +1,38 @@
+name: first
+on: push
+Jobs: 
+  lintTest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install dependencies
+        run: npm install
+    
+      - name: run lint test 
+        run: npm run lint
+
+  testing:
+    needs: lintTest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install
+        run: npm install
+
+      - name: run test
+        run : npm run test
+
+  build:
+    needs: testing
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: install
+      run : npm install
+
+    - name: build
+      run : npm run build
+   
