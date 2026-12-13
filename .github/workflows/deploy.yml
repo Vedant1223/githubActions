@@ -4,6 +4,9 @@ on:
     branches:
       - main
       - black
+env:
+  MONGODB_CLUSTER_ADDRESS: demogithubactions.hopcluz.mongodb.net
+  MONGODB_USERNAME: vedant12porwal_db_user
 jobs:
   test:
     environment: testing
@@ -26,8 +29,12 @@ jobs:
         run: echo "..."
   deploy:
     needs: test
-    runs-on: ubuntu-latest
-    steps:
+    env:
+      MONGODB_PASSWORD: J29ObFEEiSY3KtgV
+      MONGODB_DB_NAME: demoGithubActions
+      PORT: 8080
+      runs-on: ubuntu-latest
+      steps:
       - name: Output information
         run: |        
-          echo "..."
+          echo "thigs ${{MONGODB_USERNAME}} and ${{MONGODB_DB_NAME}}"
