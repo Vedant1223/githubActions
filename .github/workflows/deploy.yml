@@ -6,12 +6,15 @@ on:
       - black
 env:
   MONGODB_CLUSTER_ADDRESS: demogithubactions.hopcluz.mongodb.net
-  MONGODB_USERNAME: vedant12porwal_db_user
   PORT: 8080
 jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
+    env:
+      MONGODB_USERNAME: ${{ secrets.MONGODB_USERNAME }}
+      MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
+      MONGODB_DB_NAME: demoGithubActions
     steps:
       - name: Get Code
         uses: actions/checkout@v3
@@ -30,12 +33,7 @@ jobs:
         run: echo "..."
   deploy:
     needs: test
-    env:
-      MONGODB_PASSWORD: DXrfdyzizA7XXF2d
-      MONGODB_DB_NAME: demoGithubActions
-
     runs-on: ubuntu-latest
     steps:
       - name: Output information
-        run: |        
-          echo "thigs ${{env.MONGODB_USERNAME}} and ${{env.MONGODB_DB_NAME}}"
+        run: echo "Deployment metadata ready."
