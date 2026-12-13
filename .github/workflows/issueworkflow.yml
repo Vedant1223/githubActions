@@ -1,9 +1,0 @@
-name: issue_workflow
-on: push
-jobs:
-  justecho:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Print GitHub context
-        run: echo '${{ toJSON(github) }}'
