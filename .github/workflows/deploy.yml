@@ -31,7 +31,7 @@ jobs:
   deploy:
     needs: test
     env:
-      MONGODB_PASSWORD: J29ObFEEiSY3KtgV
+      MONGODB_PASSWORD: DXrfdyzizA7XXF2d
       MONGODB_DB_NAME: demoGithubActions
 
     runs-on: ubuntu-latest
